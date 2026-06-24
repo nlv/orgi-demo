@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — АНО ОРГИ</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">ОРГИ<span class="dot">.</span> <small>группа по инновациям</small></a>
+    <nav class="nav">
+      <div class="dropdown">
+        <a href="index.html" class="dropbtn">Главная ▾</a>
+        <div class="dropdown-menu">
+          <a href="index.html">Вариант 1 <small>минимализм</small></a>
+          <a href="index-2.html">Вариант 2 <small>с обложкой</small></a>
+        </div>
+      </div>
+      <a href="about.html">О нас</a>
+      <a href="about.html#missiya">Миссия</a>
+      <a href="methodology.html">Технологии ШАГ</a>
+      <a href="courses.html">Обучение</a>
+      <a href="blog.html">Блог</a>
+      <a href="team.html">Команда</a>
+      <a href="contacts.html" class="active">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:1.5rem">
+    <div class="wrap">
+      <span class="kicker">Контакты</span>
+      <h1>Напишите нам</h1>
+      <p class="lead" style="max-width:56ch">Расскажите коротко о вашей группе или задаче — ответим и подскажем, с какого шага лучше начать. Без обязательств и продающих звонков.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:1rem">
+    <div class="wrap">
+      <div class="contact-grid">
+        <!-- Форма -->
+        <form onsubmit="event.preventDefault(); this.style.display='none'; document.getElementById('thanks').style.display='block';">
+          <div class="field">
+            <label for="name">Как к вам обращаться</label>
+            <input id="name" type="text" placeholder="Имя" required>
+          </div>
+          <div class="field">
+            <label for="email">Электронная почта</label>
+            <input id="email" type="email" placeholder="you@example.ru" required>
+          </div>
+          <div class="field">
+            <label for="msg">Сообщение</label>
+            <textarea id="msg" placeholder="Несколько слов о вашей группе или вопросе"></textarea>
+          </div>
+          <button class="btn btn-accent" type="submit">Отправить</button>
+          <p class="muted" style="font-size:.82rem; margin-top:1rem; max-width:46ch">Отправляя форму, вы соглашаетесь на обработку указанных данных для ответа на ваше обращение.</p>
+        </form>
+        <div id="thanks" style="display:none">
+          <div class="note"><strong>Спасибо!</strong> Сообщение отправлено — мы свяжемся с вами по указанной почте. <em>(Демо: данные никуда не уходят.)</em></div>
+        </div>
+
+        <!-- Контактная информация -->
+        <div class="contact-info">
+          <p class="lead" style="font-size:1.05rem">АНО ОРГИ — общественная рабочая группа по инновациям. Помогаем группам и организациям пройти путь от разрозненности к команде по технологии ШАГ.</p>
+          <dl>
+            <dt>Почта</dt>
+            <dd><a href="mailto:info@example.ru">info@example.ru</a></dd>
+            <dt>Telegram</dt>
+            <dd><a href="#">@orgi_shag</a></dd>
+            <dt>Где мы</dt>
+            <dd>Москва · работаем онлайн по всей России</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">ОРГИ<span style="color:var(--accent)">.</span></div>
+        <p class="muted" style="max-width:40ch">АНО «Общественная рабочая группа по инновациям». Развиваем и обучаем социальной технологии «Групповая динамика ШАГ». Демо-тема оформления.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="about.html#missiya">Миссия</a></li>
+          <li><a href="methodology.html">Технологии ШАГ</a></li>
+          <li><a href="courses.html">Обучение</a></li>
+          <li><a href="blog.html">Блог</a></li>
+          <li><a href="team.html">Команда</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="mailto:info@example.ru">info@example.ru</a></li>
+          <li><a href="contacts.html">Форма обратной связи</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 АНО ОРГИ. Демонстрационный макет.</span>
+      <span>Москва</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

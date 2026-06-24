@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Групповая динамика. Базовые принципы и регламент · ШАГ · АНО ОРГИ</title>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+<script src="assets/tailwind.play.js"></script>
+<script>
+  tailwind.config = { darkMode:'class', theme: { extend: { fontFamily: {
+    serif: ['"Iowan Old Style"','Palatino','Georgia','serif'] } } } }
+</script>
+<link rel="stylesheet" href="assets/skin.css">
+<script>
+function siteData(){
+  return {
+    formOpen:false, sent:false,
+    country:'Россия', phone:'', comment:'',
+    dial:{'Россия':'+7','Казахстан':'+7','Беларусь':'+375','Узбекистан':'+998','Киргизия':'+996','Армения':'+374','Азербайджан':'+994','Грузия':'+995'},
+    get prefix(){ return this.dial[this.country] || ''; },
+    get count(){ return this.comment.length; },
+    get valid(){ return this.phone.replace(/\D/g,'').length >= 6 && this.comment.trim().length > 0; },
+    open(){ this.formOpen = true; this.sent = false; },
+    close(){ this.formOpen = false; },
+    send(){ if (this.valid) this.sent = true; },
+    again(){ this.sent = false; this.phone = ''; this.comment = ''; }
+  };
+}
+</script>
+
+<script defer src="assets/alpine.min.js"></script>
+</head>
+<body class="font-sans text-stone-800" x-data="siteData()">
+<header class="sticky top-0 z-40 border-b border-stone-200 bg-stone-50/90 backdrop-blur">
+  <div class="mx-auto max-w-6xl px-5 h-14 flex items-center gap-3">
+    <a href="index.html" class="font-semibold tracking-tight text-stone-900 no-underline">▦ АНО ОРГИ</a>
+    <span class="text-[0.7rem] px-2 py-0.5 rounded-full border border-stone-300 text-stone-500">профессиональное обучение</span>
+    <nav class="ml-auto flex items-center gap-1 text-sm text-stone-600">
+      <div class="relative" x-data="{ openH:false }" @click.outside="openH=false" @keydown.escape.window="openH=false">
+        <button class="px-3 py-2 rounded-md hover:bg-stone-200/60 flex items-center gap-1" @click="openH=!openH" :aria-expanded="openH">Главная <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div x-show="openH" x-transition style="display:none"
+             class="absolute left-0 mt-1 w-56 rounded-xl border border-stone-200 bg-white p-1 shadow-xl">
+          <a href="index.html" class="block px-3 py-2 rounded-lg hover:bg-stone-100 no-underline text-stone-700">Текущая</a>
+          <a href="glavnaya2.html" class="block px-3 py-2 rounded-lg hover:bg-stone-100 no-underline text-stone-700">Вариант 2 — как ОРГИ</a>
+          <a href="glavnaya3.html" class="block px-3 py-2 rounded-lg hover:bg-stone-100 no-underline text-stone-700">Вариант 3 — наш тон</a>
+          <a href="glavnaya4.html" class="block px-3 py-2 rounded-lg hover:bg-stone-100 no-underline text-stone-700">Вариант 4 — с фото-экраном</a>
+        </div>
+      </div>
+      <a class="px-3 py-2 rounded-md hover:bg-stone-200/60 no-underline" href="shag.html">Технология ШАГ</a>
+      <a class="px-3 py-2 rounded-md hover:bg-stone-200/60 no-underline" href="blog.html">Статьи</a>
+      <a class="px-3 py-2 rounded-md hover:bg-stone-200/60 no-underline" href="contacts.html">Контакты</a>
+      <div class="relative" x-data="{ open:false }" @click.outside="open=false" @keydown.escape.window="open=false">
+        <button class="px-3 py-2 rounded-md hover:bg-stone-200/60 flex items-center gap-1" @click="open=!open" :aria-expanded="open">Курсы <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div x-show="open" x-transition style="display:none"
+             class="absolute right-0 mt-1 w-72 rounded-xl border border-stone-200 bg-white p-1 shadow-xl">
+          <a href="course-public.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-stone-100 no-underline text-stone-700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 6.5a3 3 0 0 1 0 5"/><path d="M18.5 20c0-2.2-1-3.8-2.5-4.6"/></svg> Публичные выступления</a>
+          <a href="course-team.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-stone-100 no-underline text-stone-700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6.5 7.5l4.2 9M17.5 7.5l-4.2 9M7 6h10"/></svg> Управление командой</a>
+          <a href="course-negotiations.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-stone-100 no-underline text-stone-700">__BOO__ Эффективные переговоры</a>
+          <a href="course-leadership.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-stone-100 no-underline text-stone-700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg> Лидерство и руководство</a>
+          <a href="course-online.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-stone-100 no-underline text-stone-700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M11 9l3 1.5-3 1.5z"/></svg> Ведение онлайн-мероприятий</a>
+        </div>
+      </div>
+      <button class="theme-toggle-tw ml-1 px-2 py-2 rounded-md hover:bg-stone-200/60 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300" id="themeBtn" aria-label="Сменить тему" onclick="toggleTheme()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="ml-1 px-3 py-2 rounded-md bg-stone-900 text-white hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white" @click="open()">Обратная связь</button>
+    </nav>
+  </div>
+</header>
+<main class="mx-auto max-w-6xl px-5 py-12">
+      <article class="max-w-3xl mx-auto">
+        <header class="mb-6 frame">
+          <p class="uppercase tracking-[0.18em] text-xs text-stone-500 dark:text-stone-400 flex items-center gap-2">ШАГ · тема 01</p>
+          <h1 class="text-4xl md:text-5xl font-serif font-semibold tracking-tight text-stone-900 dark:text-stone-100 mt-2 mb-3">Групповая динамика. Базовые принципы и регламент</h1>
+          <p class="lead">Пять этапов сплочения, метод «чистый лист», запрет голосования и рейтингование, регламент встречи.</p>
+        </header>
+        <div class="article-body"><h2>Групповая динамика</h2><p>Группа возникает через единение образа. Мы все живём в едином образе — пытаемся согласоваться. Этот навык достижения общего представления о будущем очень важен в группах. Этот процесс единения нарабатывается в группах, когда каждый вкладывает себя в общее целое — командное, и откуда проистекают все остальные смыслы.</p><h2>Пять этапов сплочения групп. Четыре ловушки</h2><p>Есть пять этапов сплочения групп; развивая команду к единому образу, можно попасть в 4 ловушки, недооформиться. Эти ловушки: <strong>тусовка, кружок, отряд, кооперация</strong>.</p><ul><li><strong>Тусовка</strong> — когда люди приходят и просто общаются.</li><li><strong>Кружок</strong> — есть интерес делать дело, но оно не консолидировано.</li><li><strong>Отряд</strong> — появился лидер, который стал автократичным и забрал группу под себя.</li><li><strong>Кооперация</strong> — есть дело и интерес, но нет общего движения.</li><li><strong>Команда</strong> — единый сплочённый механизм. Только команда является пятым уровнем.</li></ul><p>Истинное лидерство, мировоззренческое, формируется только на пятом уровне, на уровне команды. Это то, что мы называем <strong>ядерной группой</strong>. С методологической позиции мы рассматриваем две формы коллективной деятельности — <strong>иерархия</strong> и <strong>групповая динамика</strong>.</p><h2>Шестиходовка и метод «чистый лист»</h2><p>Социальная технология «Групповая динамика ШАГ» (<strong>шестиходовка</strong>) умиротворяет индивидуальность. В группе, практикующей эту методику, запрещены дискуссии, нет долгих обсуждений, а есть метод <strong>«чистый лист»</strong> — каждый записывает на чистый лист свою позицию, тезисы и вносит её в общий материал.</p><p>И <strong>стирается авторство</strong>. Всё, что каждый написал, становится общим и больше тебе не принадлежит. В течение всей шестиходовки индивидуальное появляется только на третьем шаге, где каждый пишет про себя по отношению к целому.</p><h2>Запрет голосования. Рейтингование</h2><p>Группа относится к целому за счёт <strong>рейтингования</strong>. <strong>Голосование запрещено</strong>: оно дробит группу — останутся несогласные, мнение которых проигнорировано. В рептильном мозге заложена функция избегания: всё, что не наше, включает её, и человек в конце концов выйдет из группы. Поэтому применяется только рейтингование.</p><p><strong>Трюк координатора при рейтинговании.</strong> Человек бьётся за свои пункты, а при рейтинговании «3-2-1» выбирает чужие. Как правило, <strong>2 из трёх всегда выбирают не свои</strong> — и координатор показывает группе, что она уже стала целым, у неё появилась система отношений.</p><h2>Старт работы</h2><p>Работа с инициативной группой начинается с нарративного интервью с инициатором и формирования коллектива. На первой встрече координатор делает установочный доклад о методах групповой динамики. Итогом первого этапа является выработанная стратегия и дорожная карта её реализации.</p><h3>Организация пространства</h3><p>Рассадка по кругу на оптимальном расстоянии. Флипчарт, скотч-лента без следов клея для развешивания листов, компьютер с принтером, проектор, экран. Стулья должны свободно перемещаться.</p><h3>Знакомство</h3><p>Проводится по часовой стрелке, начинается с <strong>самопредставления координатора</strong> — для задания образца глубины. В основе формата три вопроса:</p><ul><li>«<strong>Кто я</strong>» — коротко о себе.</li><li>«<strong>Зачем я здесь?</strong>» — об ожиданиях и намерениях.</li><li>«<strong>Что для меня группа?</strong>» — как правило, «единомышленники, коллеги, команда».</li></ul><p>Для координатора знакомство — <strong>диагностическая и обучающая процедура</strong>: видит особенности каждого, может воодушевить «тихоню» и пригасить «примадонну».</p><h3>Базовые правила групповой работы</h3><ul><li>Говорит один.</li><li>Не критиковать.</li><li>Высказываться, подняв руку и получив разрешение координатора.</li><li>Выйти из помещения с разрешения группы.</li></ul><blockquote>Подробное содержание шага «Правила» см. <a href="shag-03.html">Шестиходовка. Правила</a>.</blockquote><h3>Внимание участников</h3><p>Неподвижность допустима не дольше <strong>полутора часов</strong>; без личного включения человек работоспособен около <strong>10 минут</strong> — с такой периодичностью он должен включаться в обсуждение.</p><h3>Рейтингование 3-2-1</h3><p>Метод взвешенного подхода: веса <strong>3, 2, 1</strong> (3 — наиболее значимое), выделяются <strong>3–5–7 топ-позиций</strong>. Оставшиеся предложения группируются как детализация — это усиливает объединение группы.</p><h3>Метод последовательной этапности</h3><p>Принцип <strong>от общего к частному</strong>:</p><blockquote>комплекс целей → общая миссия → личная миссия → объявленное действие.</blockquote><h3>Рефлексия</h3><p>В отличие от знакомства (формат «<strong>Я думаю</strong>»), итоговая рефлексия проходит в формате «<strong>Я чувствую</strong>».</p><h3>Организационное и тайминг</h3><p>Оптимальный размер группы <strong>7–12 участников</strong>. При менее 7 — доформирование. Продолжительность сессии <strong>2–3 часа</strong>: знакомство 15–20 мин, «чистый лист» (написание до 5 мин, озвучивание до 40 мин, рейтингование до 10 мин), подготовка доклада до 30 мин.</p></div>
+        <p class="mt-10 text-emerald-800 dark:text-emerald-400"><a href="shag.html">← ко всем темам ШАГ</a></p>
+      </article></main>
+<footer class="border-t border-stone-200 bg-white mt-16">
+  <div class="mx-auto max-w-6xl px-5 py-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-stone-500">
+    <span>▦ АНО ОРГИ</span>
+    <nav class="flex gap-5">
+      <a class="hover:text-stone-800 no-underline" href="index.html">Главная</a>
+      <a class="hover:text-stone-800 no-underline" href="blog.html">Статьи</a>
+      <a class="hover:text-stone-800 no-underline" href="contacts.html">Контакты</a>
+    </nav>
+    <span class="ml-auto">© 2026 · сделано для примера</span>
+  </div>
+</footer>
+
+<div x-show="formOpen" x-transition.opacity style="display:none"
+     class="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 p-4"
+     @keydown.escape.window="close()" @click.self="close()">
+  <div x-show="formOpen" x-transition.scale.95
+       class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-serif text-xl font-semibold text-stone-900">Обратная связь</h3>
+      <button class="text-stone-400 hover:text-stone-700 text-xl leading-none" @click="close()" aria-label="Закрыть">×</button>
+    </div>
+
+    <div x-show="!sent" class="space-y-4">
+      <div>
+        <label class="block text-sm text-stone-600 mb-1">Телефон</label>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-2 rounded-lg bg-stone-100 text-stone-600 tabular-nums" x-text="prefix"></span>
+          <input type="tel" x-model="phone" placeholder="000-00-00"
+            class="flex-1 rounded-lg border border-stone-300 px-3 py-2 focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10 outline-none">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm text-stone-600 mb-1">Страна</label>
+        <select x-model="country" class="w-full rounded-lg border border-stone-300 px-3 py-2 bg-white focus:border-stone-900 outline-none"><option>Россия</option><option>Казахстан</option><option>Беларусь</option><option>Узбекистан</option><option>Киргизия</option><option>Армения</option><option>Азербайджан</option><option>Грузия</option></select>
+      </div>
+      <div>
+        <label class="block text-sm text-stone-600 mb-1">Комментарий</label>
+        <textarea x-model="comment" rows="3" maxlength="300" placeholder="Ваше сообщение"
+          class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:border-stone-900 outline-none"></textarea>
+        <p class="text-xs text-stone-400 mt-1"><span x-text="count"></span> / 300</p>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" class="px-4 py-2 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-50" @click="close()">Отменить</button>
+        <button type="button" @click="send()" :disabled="!valid"
+          class="px-4 py-2 rounded-lg bg-stone-900 text-white hover:bg-stone-700 disabled:opacity-40 disabled:cursor-not-allowed">Отправить</button>
+      </div>
+    </div>
+
+    <div x-show="sent" x-transition style="display:none" class="text-center py-2">
+      <div class="mx-auto mb-3 w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">✓</div>
+      <p class="font-medium text-stone-900 mb-2">Заявка отправлена</p>
+      <div class="text-sm text-stone-600 text-left rounded-lg bg-stone-50 p-3 space-y-1">
+        <p>Телефон: <span x-text="prefix + ' ' + phone"></span></p>
+        <p>Страна: <span x-text="country"></span></p>
+        <p>Комментарий: <span x-text="comment || '—'"></span></p>
+      </div>
+      <div class="flex justify-center gap-2 mt-4">
+        <button type="button" class="px-4 py-2 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-50" @click="again()">Отправить ещё</button>
+        <button type="button" class="px-4 py-2 rounded-lg bg-stone-900 text-white hover:bg-stone-700" @click="close()">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>(function(){var SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';function cur(){return document.documentElement.classList.contains("dark");}function paint(){var b=document.getElementById("themeBtn");if(b)b.innerHTML=cur()?SUN:MOON;}window.toggleTheme=function(){var d=document.documentElement.classList.toggle("dark");try{localStorage.setItem("theme",d?"dark":"light");}catch(e){}paint();};paint();})();</script></body></html>
